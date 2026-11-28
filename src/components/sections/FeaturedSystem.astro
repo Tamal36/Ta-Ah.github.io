@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import IndiGeniusArchitecture from '@/components/diagrams/IndiGeniusArchitecture.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+---
+
+<section class="section" id="systems">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="section-kicker">01 / Flagship Architecture &middot; {data.code}</p>
+        <h2 class="section-title">{data.title}</h2>
+        <p class="section-subtitle">{data.summary}</p>
+      </div>
+      <a href={`/projects/${project.id}`} class="btn btn-primary">
+        Read Full System Spec &rarr;
+      </a>
+    </div>
+
+    <div class="featured-kpis">
+      {data.metrics.map((m) => (
+        <div class="kpi-item">
+          <span class="kpi-val mono">{m.value}</span>
+          <span class="kpi-lbl">{m.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <IndiGeniusArchitecture />
+
+    <div class="featured-footer">
+      <div class="tags-row">
+        {data.stack.map((tech) => (
+          <span class="tag">{tech}</span>
+        ))}
+      </div>
+      <a href={`/projects/${project.id}`} class="text-link">
+        Deep dive into all 7 subsystems &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .kpi-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+  }
+
+  .kpi-val {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .kpi-lbl {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+  }
+
+  .featured-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+</style>

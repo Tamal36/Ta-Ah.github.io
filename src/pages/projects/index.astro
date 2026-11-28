@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectIndex from '@/components/sections/ProjectIndex.astro';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title="Systems & Case Studies — Tamal Ahmed"
+  description="Architecture dossiers and technical specifications for production AI and backend systems built by Tamal Ahmed."
+>
+  <ProjectIndex projects={allProjects} />
+</BaseLayout>

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   DESIGN TOKENS — Swiss Architectural Editorial System
+   Edit palette, typography, or layout widths here. Changes propagate globally.
+   ========================================================================== */
+
+:root {
+  /* Palette: Architectural Warm Paper (Default) */
+  --bg: #F5F4EF;
+  --bg-elevated: #ECEAE2;
+  --bg-surface: #FAF9F6;
+  --ink: #141517;
+  --ink-secondary: #454952;
+  --ink-muted: #6C707A;
+  --border: #D8D5CB;
+  --border-strong: #B8B4A7;
+  --accent: #B83B1D;
+  --accent-hover: #962E15;
+  --accent-soft: rgba(184, 59, 29, 0.08);
+  --status-ok: #1E6B45;
+  --code-bg: #EAE7DF;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1140px;
+  --container-prose: 760px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-gap: clamp(4rem, 8vw, 6.5rem);
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+[data-theme='dark'] {
+  /* Palette: Warm Obsidian Carbon */
+  --bg: #111214;
+  --bg-elevated: #181A1E;
+  --bg-surface: #15171A;
+  --ink: #EFECE6;
+  --ink-secondary: #B4B7C0;
+  --ink-muted: #7F8490;
+  --border: #262930;
+  --border-strong: #3A3E48;
+  --accent: #E26243;
+  --accent-hover: #F0775A;
+  --accent-soft: rgba(226, 98, 67, 0.12);
+  --status-ok: #3EB578;
+  --code-bg: #1B1E24;
+}

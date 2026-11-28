@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'writing'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <section class="section" id="writing">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Notes &amp; Postmortems</p>
+          <h2 class="section-title">Engineering Writing</h2>
+        </div>
+        <a href="/writing" class="text-link">All Notes &rarr;</a>
+      </div>
+
+      <div class="writing-list">
+        {posts.map((post) => (
+          <a href={`/writing/${post.id}`} class="writing-row">
+            <span class="mono writing-date">
+              {post.data.publishedAt.toISOString().slice(0, 10)}
+            </span>
+            <div>
+              <div class="writing-title">{post.data.title}</div>
+              <div class="writing-summary">{post.data.summary}</div>
+            </div>
+            <span class="mono writing-time">{post.data.readingTime} &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .writing-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .writing-row {
+    display: grid;
+    grid-template-columns: 130px 1fr auto;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.35rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s ease;
+  }
+
+  .writing-row:hover {
+    background: var(--bg-surface);
+  }
+
+  .writing-row:hover .writing-title {
+    color: var(--accent);
+  }
+
+  .writing-date,
+  .writing-time {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .writing-title {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 0.25rem;
+    transition: color 0.15s ease;
+  }
+
+  .writing-summary {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 720px) {
+    .writing-row {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+</style>

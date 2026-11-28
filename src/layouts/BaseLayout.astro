@@ -1,0 +1,117 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import TopBar from '@/components/layout/TopBar.astro';
+import Footer from '@/components/layout/Footer.astro';
+import { profile } from '@/data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} — ${profile.shortRole}`,
+  description = profile.subheadline,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+
+    <!-- Prevent theme flash before first paint -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <TopBar />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <div id="site-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script is:inline define:vars={{ email: profile.email }}>
+      (function () {
+        const toastEl = document.getElementById('site-toast');
+        let toastTimer;
+
+        function showToast(msg) {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2200);
+        }
+
+        function toggleTheme() {
+          const current = document.documentElement.getAttribute('data-theme') || 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (_) {}
+          showToast(next === 'dark' ? 'Theme: Obsidian Carbon' : 'Theme: Warm Paper');
+        }
+
+        async function copyEmail() {
+          try {
+            await navigator.clipboard.writeText(email);
+            showToast('Copied email: ' + email);
+          } catch (_) {
+            window.location.href = 'mailto:' + email;
+          }
+        }
+
+        window.__portfolioActions = { toggleTheme, copyEmail, showToast };
+
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof Element)) return;
+          if (target.closest('[data-action="toggle-theme"]')) {
+            toggleTheme();
+          }
+          if (target.closest('[data-action="copy-email"]')) {
+            copyEmail();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) || '';
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || e.metaKey || e.ctrlKey || e.altKey) {
+            return;
+          }
+          if (e.key === 't' || e.key === 'T') {
+            toggleTheme();
+          } else if (e.key === 'c' || e.key === 'C') {
+            copyEmail();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
