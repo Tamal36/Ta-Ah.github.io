@@ -1,1 +1,0 @@
-# tamalportfolio.github.io
