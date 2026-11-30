@@ -169,6 +169,15 @@ svg {
   color: var(--ink-secondary);
   background: var(--bg-surface);
   white-space: nowrap;
+  cursor: default;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
 }
 
 .tag-accent {

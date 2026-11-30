@@ -12,7 +12,9 @@ export interface CredentialItem {
   period: string;
   title: string;
   institution: string;
-  detail: string;
+  detail?: string;
+  siteUrl?: string;
+  mapUrl?: string;
 }
 
 export const experience: ExperienceItem[] = [
@@ -59,17 +61,35 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-export const credentials: CredentialItem[] = [
-  {
-    period: '2024',
-    title: 'BSc in Computer Science & Engineering',
-    institution: 'Ahsanullah University of Science and Technology',
-    detail: 'CGPA: 3.205',
-  },
+export const training: CredentialItem[] = [
   {
     period: 'DevOps',
     title: 'All-Stack Training Workshop on DevOps',
     institution: 'Astha IT',
     detail: 'CI/CD, containerization, and production deployment workflows',
+  },
+];
+
+export const education: CredentialItem[] = [
+  {
+    period: '2024',
+    title: 'BSc in Computer Science & Engineering',
+    institution: 'Ahsanullah University of Science and Technology',
+    siteUrl: 'https://www.aust.edu/',
+    mapUrl: 'https://maps.app.goo.gl/YhsbqqEnPLa156XC7',
+  },
+  {
+    period: '2018',
+    title: 'Higher Secondary (HSC)',
+    institution: 'Udayan Higher Secondary School',
+    siteUrl: 'https://udayan.edu.bd/',
+    mapUrl: 'https://maps.app.goo.gl/qzQWrPuHQdAxPcJW6',
+  },
+  {
+    period: '2016',
+    title: 'Secondary School (SSC)',
+    institution: 'Dhaka Collegiate School',
+    siteUrl: 'https://www.dhakacollegiate.edu.bd/',
+    mapUrl: 'https://maps.app.goo.gl/fGpFw7T21jSw76BS9',
   },
 ];

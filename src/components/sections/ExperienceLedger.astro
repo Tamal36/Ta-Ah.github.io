@@ -1,5 +1,10 @@
 ---
-import { experience, credentials } from '@/data/experience';
+import { experience, training, education } from '@/data/experience';
+
+const credentialSections = [
+  { heading: 'Training', items: training },
+  { heading: 'Education', items: education },
+];
 ---
 
 <section class="section" id="experience">
@@ -40,19 +45,45 @@ import { experience, credentials } from '@/data/experience';
       ))}
     </div>
 
-    <div class="credentials-block">
-      <h3 class="credentials-heading mono">Education &amp; Training</h3>
-      <div class="credentials-grid">
-        {credentials.map((cred) => (
-          <div class="credential-card">
-            <span class="mono cred-period">{cred.period}</span>
-            <div class="cred-title">{cred.title}</div>
-            <div class="cred-inst">{cred.institution}</div>
-            <div class="cred-detail mono">{cred.detail}</div>
-          </div>
-        ))}
+    {credentialSections.map((group) => (
+      <div class="credentials-block">
+        <h3 class="credentials-heading mono">{group.heading}</h3>
+        <div class="credentials-grid">
+          {group.items.map((cred) => (
+            <div class="credential-card">
+              <span class="mono cred-period">{cred.period}</span>
+              <div class="cred-title">{cred.title}</div>
+              <div class="cred-inst">{cred.institution}</div>
+              {cred.detail && <div class="cred-detail mono">{cred.detail}</div>}
+              {(cred.siteUrl || cred.mapUrl) && (
+                <div class="cred-links mono">
+                  {cred.siteUrl && (
+                    <a href={cred.siteUrl} target="_blank" rel="noopener noreferrer" class="cred-link">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                      </svg>
+                      <span>Website</span>
+                      <span aria-hidden="true">&nearr;</span>
+                    </a>
+                  )}
+                  {cred.mapUrl && (
+                    <a href={cred.mapUrl} target="_blank" rel="noopener noreferrer" class="cred-link">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span>Map</span>
+                      <span aria-hidden="true">&nearr;</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    ))}
   </div>
 </section>
 
@@ -142,6 +173,8 @@ import { experience, credentials } from '@/data/experience';
   }
 
   .credential-card {
+    display: flex;
+    flex-direction: column;
     padding: 1.25rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
@@ -168,6 +201,30 @@ import { experience, credentials } from '@/data/experience';
     font-size: 0.76rem;
     color: var(--ink-muted);
     margin-top: 0.5rem;
+  }
+
+  .cred-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+  }
+
+  .cred-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-bottom: 0.1rem;
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+    border-bottom: 1px solid var(--border);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cred-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
   @media (max-width: 760px) {
