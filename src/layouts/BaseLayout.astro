@@ -3,6 +3,7 @@ import '@/styles/tokens.css';
 import '@/styles/global.css';
 import TopBar from '@/components/layout/TopBar.astro';
 import Footer from '@/components/layout/Footer.astro';
+import PigeonPet from '@/components/layout/PigeonPet.astro';
 import { profile } from '@/data/profile';
 
 interface Props {
@@ -53,6 +54,7 @@ const {
       <slot />
     </main>
     <Footer />
+    <PigeonPet />
     <div id="site-toast" class="toast" role="status" aria-live="polite"></div>
 
     <script is:inline define:vars={{ email: profile.email }}>

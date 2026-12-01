@@ -1,0 +1,215 @@
+<div class="pigeon-track" aria-hidden="true">
+  <button
+    type="button"
+    id="pigeon-pet"
+    class="pigeon-pet"
+    title="Pigeon"
+    tabindex="-1"
+  >
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="pigeon-svg"
+    >
+      <!-- Legs -->
+      <path class="pigeon-leg leg-back" d="M14 23 L13 29 M13 29 L11 29.5 M13 29 L15 29.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" />
+      <path class="pigeon-leg leg-front" d="M17 23 L18 29 M18 29 L16 29.5 M18 29 L20 29.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" />
+
+      <!-- Tail -->
+      <path d="M9 19 L3 21.5 L5 23.5 L11 21 Z" fill="var(--ink-secondary)" />
+
+      <!-- Body -->
+      <ellipse cx="15" cy="19" rx="7" ry="5" fill="var(--ink)" />
+
+      <!-- Wing -->
+      <path class="pigeon-wing" d="M10 17.5 C12.5 15 17 15.5 19.5 18.5 C17 21 12 21 10 17.5 Z" fill="var(--ink-muted)" />
+
+      <!-- Head & Neck (bobs when walking/pecking) -->
+      <g class="pigeon-head">
+        <path d="M18 16.5 L20.5 11.5 L23.5 12.5 L21 18 Z" fill="var(--ink)" />
+        <circle cx="22" cy="11" r="3.2" fill="var(--ink)" />
+        <!-- Neck sheen -->
+        <path d="M19.5 14 C20.5 13.5 21.5 14 22 15" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+        <!-- Eye -->
+        <circle cx="23" cy="10.5" r="0.8" fill="var(--bg)" />
+        <!-- Beak -->
+        <path d="M25 10.8 L28 11.8 L24.8 12.6 Z" fill="var(--accent)" />
+      </g>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .pigeon-track {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    pointer-events: none;
+    z-index: 40;
+    overflow: hidden;
+  }
+
+  .pigeon-pet {
+    position: absolute;
+    bottom: 1px;
+    left: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+    transform-origin: center bottom;
+    will-change: transform;
+  }
+
+  .pigeon-svg {
+    display: block;
+    overflow: visible;
+  }
+
+  /* Subtle head bob when walking */
+  .pigeon-pet[data-state='walk'] .pigeon-head {
+    animation: pigeon-bob 0.42s ease-in-out infinite;
+    transform-origin: 20px 16px;
+  }
+
+  .pigeon-pet[data-state='walk'] .leg-front {
+    animation: pigeon-step-a 0.42s linear infinite;
+    transform-origin: 17px 23px;
+  }
+
+  .pigeon-pet[data-state='walk'] .leg-back {
+    animation: pigeon-step-b 0.42s linear infinite;
+    transform-origin: 14px 23px;
+  }
+
+  /* Pecking animation */
+  .pigeon-pet[data-state='peck'] .pigeon-head {
+    animation: pigeon-peck 0.55s ease-in-out infinite;
+    transform-origin: 20px 16px;
+  }
+
+  /* Hop / flutter on click */
+  .pigeon-pet[data-state='hop'] .pigeon-svg {
+    animation: pigeon-hop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pigeon-pet[data-state='hop'] .pigeon-wing {
+    animation: pigeon-flap 0.22s ease-in-out 2;
+    transform-origin: 15px 17px;
+  }
+
+  @keyframes pigeon-bob {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(1.2px) rotate(6deg); }
+  }
+
+  @keyframes pigeon-peck {
+    0%, 100% { transform: rotate(0deg); }
+    45% { transform: rotate(34deg) translateY(2px); }
+    70% { transform: rotate(10deg); }
+  }
+
+  @keyframes pigeon-step-a {
+    0%, 100% { transform: rotate(-14deg); }
+    50% { transform: rotate(14deg); }
+  }
+
+  @keyframes pigeon-step-b {
+    0%, 100% { transform: rotate(14deg); }
+    50% { transform: rotate(-14deg); }
+  }
+
+  @keyframes pigeon-hop {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-12px); }
+  }
+
+  @keyframes pigeon-flap {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-22deg) translateY(-2px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pigeon-pet * {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const pet = document.getElementById('pigeon-pet');
+    if (!pet) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const margin = 24;
+    let x = Math.min(window.innerWidth - 64, Math.max(margin, window.innerWidth * 0.25));
+    let dir = 1;
+    let state = reducedMotion ? 'idle' : 'walk';
+    let stateTimer = 0;
+    let nextSwitch = 4500;
+    let lastTime = performance.now();
+
+    function applyTransform() {
+      pet.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scaleX(${dir})`;
+      pet.setAttribute('data-state', state);
+    }
+
+    if (reducedMotion) {
+      x = Math.max(margin, window.innerWidth - 64);
+      dir = -1;
+      applyTransform();
+      return;
+    }
+
+    pet.addEventListener('click', () => {
+      state = 'hop';
+      stateTimer = 0;
+      nextSwitch = 460;
+      applyTransform();
+    });
+
+    function tick(now) {
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+      stateTimer += dt;
+
+      if (state === 'walk') {
+        const speed = 0.036; // px/ms (~36px/s, calm stroll)
+        x += dir * speed * dt;
+        const maxX = Math.max(margin, window.innerWidth - 56);
+        if (x >= maxX) {
+          x = maxX;
+          dir = -1;
+        } else if (x <= margin) {
+          x = margin;
+          dir = 1;
+        }
+      }
+
+      if (stateTimer >= nextSwitch) {
+        stateTimer = 0;
+        if (state === 'walk') {
+          state = Math.random() < 0.55 ? 'peck' : 'idle';
+          nextSwitch = 1400 + Math.random() * 1800;
+        } else {
+          if (Math.random() < 0.25) dir *= -1;
+          state = 'walk';
+          nextSwitch = 3500 + Math.random() * 4500;
+        }
+      }
+
+      applyTransform();
+      requestAnimationFrame(tick);
+    }
+
+    applyTransform();
+    requestAnimationFrame(tick);
+  })();
+</script>
