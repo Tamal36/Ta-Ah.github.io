@@ -1,3 +1,4 @@
+src/components/sections/CapabilityMatrix.astro
 ---
 import { capabilities } from '@/data/capabilities';
 ---
@@ -42,6 +43,13 @@ import { capabilities } from '@/data/capabilities';
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: var(--bg-surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .cap-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 4px 14px rgba(20, 21, 23, 0.06);
+    transform: translateY(-2px);
   }
 
   .cap-head {

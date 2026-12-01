@@ -207,6 +207,13 @@ const credentialSections = [
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--bg-surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .credential-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 4px 14px rgba(20, 21, 23, 0.06);
+    transform: translateY(-2px);
   }
 
   .cred-period {
