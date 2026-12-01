@@ -1,5 +1,6 @@
+src/components/sections/ExperienceLedger.astro
 ---
-import { experience, training, education } from '@/data/experience';
+import { experience, training, education, certifications } from '@/data/experience';
 
 const credentialSections = [
   { heading: 'Training', items: training },
@@ -84,6 +85,33 @@ const credentialSections = [
         </div>
       </div>
     ))}
+
+    <div class="credentials-block">
+      <h3 class="credentials-heading mono">Licenses &amp; Certifications</h3>
+      <div class="credentials-grid certs-grid">
+        {certifications.map((cert) => (
+          <div class="credential-card">
+            <span class="mono cred-period">{cert.issuer}</span>
+            <div class="cred-title">{cert.title}</div>
+            <div class="cred-links mono">
+              <a
+                href={cert.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cred-link"
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 15l-3.5 2 .9-3.9L6 10.3l4-.3L12 6.5l2 3.5 4 .3-3.4 2.8.9 3.9z" />
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+                <span>Credential</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -225,6 +253,10 @@ const credentialSections = [
   .cred-link:hover {
     color: var(--accent);
     border-color: var(--accent);
+  }
+
+  .certs-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
 
   @media (max-width: 760px) {

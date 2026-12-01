@@ -1,3 +1,4 @@
+// src/data/experience.ts
 export interface ExperienceItem {
   period: string;
   role: string;
@@ -15,6 +16,12 @@ export interface CredentialItem {
   detail?: string;
   siteUrl?: string;
   mapUrl?: string;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  credentialUrl: string;
 }
 
 export const experience: ExperienceItem[] = [
@@ -91,5 +98,43 @@ export const education: CredentialItem[] = [
     institution: 'Dhaka Collegiate School',
     siteUrl: 'https://www.dhakacollegiate.edu.bd/',
     mapUrl: 'https://maps.app.goo.gl/fGpFw7T21jSw76BS9',
+  },
+];
+
+export const certifications: CertificationItem[] = [
+  {
+    title: 'ChatGPT Prompt Engineering for Developers',
+    issuer: 'DeepLearning.AI',
+    credentialUrl: 'https://www.deeplearning.ai/accomplishments/e471ab7b-70d0-4c5c-8783-f3adef30fd3b',
+  },
+  {
+    title: 'The Bits and Bytes of Computer Networking',
+    issuer: 'Google · Coursera',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/YGH9SUEYC2U7?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course',
+  },
+  {
+    title: 'Technical Support Fundamentals',
+    issuer: 'Google · Coursera',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/KU45PTXZQHCY?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course',
+  },
+  {
+    title: 'Introduction to Neural Network',
+    issuer: 'Great Learning',
+    credentialUrl: 'https://www.mygreatlearning.com/certificate/VXWCKJLH',
+  },
+  {
+    title: 'HackerRank Skill Certificate',
+    issuer: 'HackerRank',
+    credentialUrl: 'https://www.hackerrank.com/certificates/d2a47f58b7ba',
+  },
+  {
+    title: 'HackerRank Skill Certificate',
+    issuer: 'HackerRank',
+    credentialUrl: 'https://www.hackerrank.com/certificates/09ce17b9ab94',
+  },
+  {
+    title: 'Udemy Certificate (UC-5f057c4c)',
+    issuer: 'Udemy',
+    credentialUrl: 'https://www.udemy.com/certificate/UC-5f057c4c-c0d1-4cf7-bf23-fad87820802f/',
   },
 ];
