@@ -133,7 +133,7 @@ export const certifications: CertificationItem[] = [
     credentialUrl: 'https://www.hackerrank.com/certificates/09ce17b9ab94',
   },
   {
-    title: 'Udemy Certificate (UC-5f057c4c)',
+    title: 'Udemy Certificate',
     issuer: 'Udemy',
     credentialUrl: 'https://www.udemy.com/certificate/UC-5f057c4c-c0d1-4cf7-bf23-fad87820802f/',
   },
