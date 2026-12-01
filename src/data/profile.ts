@@ -26,7 +26,7 @@ export const profile = {
   subheadline:
     'I architect distributed Python services, retrieval pipelines, and governed LLM workflows that survive real-world traffic, strict compliance rules, and cost ceilings—not fragile notebook demos.',
   resumeUrl: '/resume.pdf', // Drop your PDF into public/resume.pdf to enable direct download
-  showResumeButton: false, // Flip to true once public/resume.pdf is added
+  showResumeButton: true, // Drop your PDF into public/resume.pdf
 
   heroMetrics: [
     {
@@ -54,22 +54,22 @@ export const profile = {
   socials: [
     {
       label: 'GitLab',
-      href: 'https://gitlab.com/YOUR_GITLAB_USERNAME',
+      href: 'https://gitlab.com/FrostSight',
       handle: 'gitlab.com',
     },
     {
       label: 'LinkedIn',
-      href: 'https://linkedin.com/in/YOUR_LINKEDIN_USERNAME',
+      href: 'https://www.linkedin.com/in/tamal-ahmed-tah/',
       handle: 'linkedin.com',
     },
     {
       label: 'LeetCode',
-      href: 'https://leetcode.com/u/YOUR_LEETCODE_USERNAME',
+      href: 'https://leetcode.com/u/DetroitAhmed/',
       handle: '500+ solved',
     },
     {
       label: 'HackerRank',
-      href: 'https://hackerrank.com/profile/YOUR_HACKERRANK_USERNAME',
+      href: 'https://www.hackerrank.com/profile/Det_Roit',
       handle: 'hackerrank.com',
     },
     {
