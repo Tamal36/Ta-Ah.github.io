@@ -88,7 +88,7 @@ export const education: CredentialItem[] = [
   {
     period: '2018',
     title: 'Higher Secondary (HSC)',
-    institution: 'Udayan Higher Secondary School',
+    institution: 'Udayan School And College',
     siteUrl: 'https://udayan.edu.bd/',
     mapUrl: 'https://maps.app.goo.gl/qzQWrPuHQdAxPcJW6',
   },
